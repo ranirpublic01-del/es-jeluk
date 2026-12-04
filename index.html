@@ -160,11 +160,11 @@ h3{font-size:.95rem;color:var(--mute);margin:20px 0 4px}
   function expired(){showLogin('Sesi berakhir. Masuk lagi untuk melanjutkan.')}
   function begin(j){
     data=j.data||{};ver=j.updated||0;
-    var keys=Object.keys(data);
-    if(!keys.length&&NL.getItem('lapak-save')&&confirm('Ada simpanan di perangkat ini. Pindahkan ke profil '+user+'?')){
+    var had=Object.keys(data).length>0;
+    lastSent=had?JSON.stringify(data):'';
+    if(!had&&NL.getItem('lapak-save')&&confirm('Ada simpanan di perangkat ini. Pindahkan ke profil '+user+'?')){
       for(var i=0;i<NL.length;i++){var k=NL.key(i);if(k&&k.indexOf('lapak-')===0&&k.indexOf('lapak-cloud')!==0)data[k]=NL.getItem(k)}
     }
-    lastSent=Object.keys(j.data||{}).length?JSON.stringify(data):'';
     install();if(root){root.style.display='none'}
     makePill(false);boot();
     if(JSON.stringify(data)!==lastSent)sched();
